@@ -1,13 +1,13 @@
-package com.tkrason.aoc25.solutions
+package com.tkrason.aoc.solutions.y2025
 
-import com.tkrason.aoc25.Aoc25Days
-import com.tkrason.aoc25.Solution
-import com.tkrason.aoc25.util.getLogger
+import com.tkrason.aoc.AocDays
+import com.tkrason.aoc.Solution
+import com.tkrason.aoc.util.getLogger
 import kotlin.math.absoluteValue
 
 class Day1 : Solution {
 
-	override val day: Aoc25Days = Aoc25Days.DAY_1
+	override val day: AocDays = AocDays.Y2025_DAY_1
 
 	override val logger = getLogger()
 

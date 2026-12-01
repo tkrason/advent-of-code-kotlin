@@ -1,4 +1,4 @@
-package com.tkrason.aoc25.util
+package com.tkrason.aoc.util
 
 object FileLoader {
 	fun loadFileAsText(fileName: String) = {}::class.java.getResource(fileName)!!.readText()

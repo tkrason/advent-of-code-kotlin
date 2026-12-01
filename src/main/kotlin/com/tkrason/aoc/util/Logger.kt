@@ -1,4 +1,4 @@
-package com.tkrason.aoc25.util
+package com.tkrason.aoc.util
 
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory

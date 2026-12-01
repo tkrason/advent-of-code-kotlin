@@ -1,14 +1,14 @@
-package com.tkrason.aoc25.solutions
+package com.tkrason.aoc.solutions.y2025
 
-import com.tkrason.aoc25.Aoc25Days
-import com.tkrason.aoc25.Solution
-import com.tkrason.aoc25.util.getLogger
+import com.tkrason.aoc.AocDays
+import com.tkrason.aoc.Solution
+import com.tkrason.aoc.util.getLogger
 import org.slf4j.Logger
 import kotlin.math.pow
 import kotlin.math.sqrt
 
 class Day8 : Solution {
-	override val day = Aoc25Days.DAY_8
+	override val day = AocDays.Y2025_DAY_8
 	override val logger: Logger = getLogger()
 
 	data class Point(

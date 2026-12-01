@@ -1,12 +1,12 @@
-package com.tkrason.aoc25.solutions
+package com.tkrason.aoc.solutions.y2025
 
-import com.tkrason.aoc25.Aoc25Days
-import com.tkrason.aoc25.Solution
-import com.tkrason.aoc25.util.getLogger
+import com.tkrason.aoc.AocDays
+import com.tkrason.aoc.Solution
+import com.tkrason.aoc.util.getLogger
 import org.slf4j.Logger
 
 class Day10 : Solution {
-	override val day: Aoc25Days = Aoc25Days.DAY_10
+	override val day: AocDays = AocDays.Y2025_DAY_10
 
 	override val logger: Logger = getLogger()
 
@@ -17,7 +17,6 @@ class Day10 : Solution {
 	)
 
 	override fun solvePart1(input: String) {
-
 		val machines = input
 			.lines()
 			.map { it.split(" ").dropLast(1) }  // drop joltage

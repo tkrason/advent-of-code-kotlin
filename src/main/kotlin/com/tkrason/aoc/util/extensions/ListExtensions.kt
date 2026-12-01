@@ -1,4 +1,4 @@
-package com.tkrason.aoc25.util.extensions
+package com.tkrason.aoc.util.extensions
 
 fun <T : Any, R : Any> List<T>.chunkedByCondition(
 	chunkCondition: (T) -> Boolean,

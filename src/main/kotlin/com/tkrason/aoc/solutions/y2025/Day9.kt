@@ -1,12 +1,12 @@
-package com.tkrason.aoc25.solutions
+package com.tkrason.aoc.solutions.y2025
 
-import com.tkrason.aoc25.Aoc25Days
-import com.tkrason.aoc25.Solution
-import com.tkrason.aoc25.util.getLogger
+import com.tkrason.aoc.AocDays
+import com.tkrason.aoc.Solution
+import com.tkrason.aoc.util.getLogger
 import org.slf4j.Logger
 
 class Day9 : Solution {
-	override val day: Aoc25Days = Aoc25Days.DAY_9
+	override val day: AocDays = AocDays.Y2025_DAY_9
 	override val logger: Logger = getLogger()
 
 	data class Point(val x: Long, val y: Long)
@@ -291,7 +291,6 @@ class Day9 : Solution {
 
 	private fun List<Pair<LongRange, Boolean>>.isRangeFullyIn(myRange: LongRange): Boolean {
 		if (isEmpty()) return false
-		if (this.any { (range, _) -> range.containsFully(myRange) }) return true
 
 		val relevant = this
 			.filterNot { (range, willFlip) -> range.contains(myRange.first) && willFlip }

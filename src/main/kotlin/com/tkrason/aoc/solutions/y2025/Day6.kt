@@ -1,16 +1,16 @@
-package com.tkrason.aoc25.solutions
+package com.tkrason.aoc.solutions.y2025
 
-import com.tkrason.aoc25.Aoc25Days
-import com.tkrason.aoc25.Solution
-import com.tkrason.aoc25.util.extensions.chunkedByCondition
-import com.tkrason.aoc25.util.getLogger
+import com.tkrason.aoc.AocDays
+import com.tkrason.aoc.Solution
+import com.tkrason.aoc.util.extensions.chunkedByCondition
+import com.tkrason.aoc.util.getLogger
 import org.slf4j.Logger
 
 private const val SIGN_ADDITION = "+"
 private const val SIGN_MULTIPLICATION = "*"
 
 class Day6 : Solution {
-	override val day = Aoc25Days.DAY_6
+	override val day = AocDays.Y2025_DAY_6
 	override val logger: Logger = getLogger()
 
 	override fun solvePart1(input: String) {
