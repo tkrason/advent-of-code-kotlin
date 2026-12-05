@@ -110,20 +110,26 @@ class Day5 : Solution {
 			val searchEndsDisplays = alreadySeenDisplays + displaysToCheck
 
 			// each display that we are checking can produce new values
-			val allNewNeverSeenDisplays = displaysToCheck.map { display ->
+			val allNewNeverSeenDisplays = displaysToCheck.fold(mutableSetOf<Long>()) { acc, display ->
 
 				// at this point, this display is definitely new, so we apply all buttons to it
-				val newPossibleDisplays = buttons.map { button -> button.press(display) }
+				val neverBeforeSeenDisplays = buttons.mapNotNull { button ->
+					val newDisplayState = button.press(display)
 
-				// we have all new possible states, however some of them might not be valid!
-				// non valid cases is > 5 digis and if we created something we have already seen
-				val neverBeforeSeenDisplays = newPossibleDisplays
-					.filter { it <= 9999 }
-					.filter { it !in searchEndsDisplays }
+					// we have all new possible states, however some of them might not be valid!
+					// non valid cases is > 5 digis and if we created something we have already seen
+					// by returning list here, we lower the resulting size and gain a few ms too
+					if(newDisplayState > 9999) return@mapNotNull null
+					if(newDisplayState in searchEndsDisplays) return@mapNotNull null
+					if(newDisplayState in acc) return@mapNotNull null
 
-				neverBeforeSeenDisplays
+					newDisplayState
+				}
+
+				// don't copy the set here, 10x improvement in time
+				acc.addAll(neverBeforeSeenDisplays)
+				acc
 			}
-				.fold(emptySet<Long>()) { acc, set -> acc + set }
 
 			// if we checked everything and there is no new display seen, it's end
 			if(allNewNeverSeenDisplays.isEmpty()) return@generateSequence null
@@ -135,6 +141,7 @@ class Day5 : Solution {
 		val sum = (newDisplays + seenDisplays)
 			.sum()
 
+		assert(sum == 41934935L)
 		logger.info(sum.toString())
 	}
 }
