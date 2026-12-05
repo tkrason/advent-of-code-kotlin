@@ -27,3 +27,15 @@ fun <T : Any, R : Any> List<T>.chunkedByCondition(
 
 	return result
 }
+
+fun <T, R> Iterable<T>.mapToSet(transform: (T) -> R): Set<R> {
+	if (this is Collection) {
+		return when (size) {
+			0 -> emptySet()
+			1 -> setOf(transform(if (this is List) this[0] else iterator().next()))
+			else -> mapTo(LinkedHashSet(size), transform)
+		}
+	}
+
+	return mapTo(LinkedHashSet(), transform)
+}
