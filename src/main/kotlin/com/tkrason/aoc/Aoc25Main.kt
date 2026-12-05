@@ -12,14 +12,15 @@ import com.tkrason.aoc.solutions.y2025.Day8
 import com.tkrason.aoc.solutions.y2025.Day9
 
 fun main() {
-	AocDays.Y2024_DAY_1.getSolution().solve(
-		warmUpBeforeMeasure = 0,
+	AocDays.Y2024_DAY_2.getSolution().solve(
+		warmUpBeforeMeasure = 5,
 		measureTimeRepeating = 1
 	)
 }
 
 fun AocDays.getSolution() = when (this) {
 	AocDays.Y2024_DAY_1 -> com.tkrason.aoc.solutions.y2024.Day1()
+	AocDays.Y2024_DAY_2 -> com.tkrason.aoc.solutions.y2024.Day2()
 	AocDays.Y2025_DAY_1 -> Day1()
 	AocDays.Y2025_DAY_2 -> Day2()
 	AocDays.Y2025_DAY_3 -> Day3()

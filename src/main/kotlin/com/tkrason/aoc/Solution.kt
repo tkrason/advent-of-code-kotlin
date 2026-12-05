@@ -12,6 +12,7 @@ enum class AocYear {
 
 enum class AocDays(val year: AocYear) {
 	Y2024_DAY_1(year = AocYear.Y2024),
+	Y2024_DAY_2(year = AocYear.Y2024),
 
 	Y2025_DAY_1(year = AocYear.Y2025),
 	Y2025_DAY_2(year = AocYear.Y2025),
