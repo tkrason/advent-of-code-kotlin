@@ -5,11 +5,14 @@ import org.slf4j.Logger
 import kotlin.time.measureTime
 
 enum class AocYear {
+	Y2024,
 	Y2025,
 	Y2026,
 }
 
 enum class AocDays(val year: AocYear) {
+	Y2024_DAY_1(year = AocYear.Y2024),
+
 	Y2025_DAY_1(year = AocYear.Y2025),
 	Y2025_DAY_2(year = AocYear.Y2025),
 	Y2025_DAY_3(year = AocYear.Y2025),
@@ -31,7 +34,7 @@ enum class AocDays(val year: AocYear) {
 
 	// hacky :D
 	override fun toString(): String {
-		return this.name.replace(Regex("Y202[5,6]_"), "")
+		return this.name.replace(Regex("Y20[1-2][0-9]_"), "")
 	}
 
 }
