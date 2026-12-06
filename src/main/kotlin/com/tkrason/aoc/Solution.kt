@@ -31,6 +31,7 @@ enum class AocDays(val year: AocYear) {
 	Y2026_DAY_3(year = AocYear.Y2026),
 	Y2026_DAY_4(year = AocYear.Y2026),
 	Y2026_DAY_5(year = AocYear.Y2026),
+	Y2026_DAY_6(year = AocYear.Y2026),
 	;
 
 	// hacky :D
@@ -65,7 +66,7 @@ interface Solution {
 			repeat(measureTimeRepeating) { solvePart2(part2Input) }
 		}
 
-		logger.info("--- $day stats ---")
+		logger.info("--- ${day.year} $day stats ---")
 		logger.info("part 1 took: $part1Duration")
 		logger.info("part 2 took: $part2Duration")
 		logger.info("--- --- --- --- --")
