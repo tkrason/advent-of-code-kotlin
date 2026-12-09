@@ -32,6 +32,7 @@ enum class AocDays(val year: AocYear) {
 	Y2026_DAY_4(year = AocYear.Y2026),
 	Y2026_DAY_5(year = AocYear.Y2026),
 	Y2026_DAY_6(year = AocYear.Y2026),
+	Y2026_DAY_7(year = AocYear.Y2026),
 	;
 
 	// hacky :D
