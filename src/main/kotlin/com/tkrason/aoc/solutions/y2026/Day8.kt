@@ -4,6 +4,8 @@ import com.tkrason.aoc.AocDays
 import com.tkrason.aoc.Solution
 import com.tkrason.aoc.util.getLogger
 import org.slf4j.Logger
+import kotlin.math.ceil
+import kotlin.math.sqrt
 
 class Day8 : Solution {
 	override val day: AocDays = AocDays.Y2026_DAY_8
@@ -57,11 +59,22 @@ class Day8 : Solution {
 			val allMappedToSeed = passwordCharIndexes.all { index -> index <= seed.length }
 			if (allMappedToSeed) return@generateSequence null
 
-			// Optimization 1: we take all the ranges once and then reuse them, not lookup for each index
-			// Optimization 2: we need to find in O(1) which range the correct given final index
 			val downMapped = passwordCharIndexes.map {
+				// Optimization 2: we need to find in O(1) which range the correct given final index
+				// if r_end = seed.len + SUM n(i)
+				// r_end = seed.len + SUM n(3)
+				// r_end = seed.len + n(n+1)/2
+				// 2*r_end = 2*seed.len + n(n+1)
+				// 2*r_end - 2*seed.len = nˆ2 + n // to quadratic form with discriminant gives us
+				// n = 1/2 * (sqrt(8*r_end - 8*seed.len + 1) - 1)
+				val n = (sqrt(8 * it.toDouble() - 8 * seed.length + 1) - 1) / 2
+				val indexAt = ceil(n) - 1
+
 				if(it <= seed.length) return@map it
-				val containing = rangeToMappedRange.first { (range, _) -> it in range.last..range.first }
+
+				// Optimization 3: by computing with offset range vs mappedRange
+				// we could get rid of the whole rangeToMappedRange list which is the main memory bottleneck now
+				val containing = rangeToMappedRange[indexAt.toInt()]
 				containing.downMapCharAt(it)
 			}
 			downMapped

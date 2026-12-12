@@ -13,7 +13,7 @@ import com.tkrason.aoc.solutions.y2025.Day9
 
 fun main() {
 	AocDays.Y2026_DAY_8.getSolution().solve(
-		warmUpBeforeMeasure = 0,
+		warmUpBeforeMeasure = 5,
 		measureTimeRepeating = 1
 	)
 }
