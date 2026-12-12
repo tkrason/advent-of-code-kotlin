@@ -9,122 +9,91 @@ class Day8 : Solution {
 	override val day: AocDays = AocDays.Y2026_DAY_8
 	override val logger: Logger = getLogger()
 
-	override fun solvePart1(input: String) {
+	private fun parseInput(input: String): Triple<String, Long, Long> {
 		val lines = input.lines()
 		val seed = lines[0].replace("Seed: ", "").trim()
 		val startAt = lines[1].replace("Password start: ", "").trim().toLong()
-		val passwordSize = lines[2].replace("Password length: ", "").trim().toLong()
+		val passwordLength = lines[2].replace("Password length: ", "").trim().toLong()
 
-		// 1, 2, 3, 4, 5
-		// r_end = 5 + SUM n(i)
+		return Triple(seed, startAt, passwordLength)
+	}
 
-		val rangeSeq = generateSequence(seed = 0L..0L to 0L .. 0L) { (_, previousN) ->
-			val n = previousN.first + 1
-			val sum = (n * (n+1)) / 2
+	private fun getPassword(seed: String, startAt: Long, passwordLength: Long) : String {
+		// generate sequence mapping each future letter to one of the seed letters
+		// this works by mapping each region created on level n
+		//      a  b  c  d  e |a|
+		// n=1  6
+		// n=2     8  7
+		// n=3        11 10 9
+		// ...
+		// n            r_end (r_end + 1) ... (r_end + (seed.len - 1))
+		// where: r_end = 5 + SUM n(i)
+		// and where also n is the n-th item thus creating mapping
+		// r_end -> n-th char
+		val rangeToMappedRangeSeq = generateSequence(seed = 0L downTo 0L to 0L..0L) { (_, previousN) ->
+			// in our example this is for example range (2..3) when computing range for n=3
+			val previousFrom = previousN.first
 
-			val endAt = seed.length + sum
-			val startAt = endAt - previousN.first
-			val range = endAt .. startAt
+			val n = previousFrom + 1
+			val sum = (n * (n + 1)) / 2
 
-			range to n .. n + previousN.first
+			val rangeEndAt = seed.length + sum
+			val rangeStartAt = rangeEndAt - previousFrom
+
+			val rangeV2 = rangeEndAt downTo rangeStartAt
+			val mappingToRange = n..n + previousFrom
+
+			rangeV2 to mappingToRange
 		}
 			.drop(1) // drop first
 
-		val rangeToMappedRange = rangeSeq
+		val rangeToMappedRange = rangeToMappedRangeSeq
 			.takeWhile { (r, _) -> startAt > r.last }
 			.toList()
 
-		val downMapped = (startAt until startAt + passwordSize).map {
-			val containing = rangeToMappedRange.first { (range, _) -> it in range.last .. range.first }
-			containing.downMapCharAt(it)
-		}
+		val passwordCharsAt = startAt until startAt + passwordLength
+		val password = generateSequence(seed = passwordCharsAt.toList()) { passwordCharIndexes ->
 
-		val (expanded, _) = generateSequence(seed = seed to 1) { (input, step) ->
-			if (input.length >= downMapped.first()) return@generateSequence null
-			val startAtIndex = step - 1
-			val endAtIndex = startAtIndex + step
-			val toAdd = input.substring(startIndex = startAtIndex, endIndex = endAtIndex)
-			val expandedSeed = "$input${toAdd.reversed()}"
+			val allMappedToSeed = passwordCharIndexes.all { index -> index <= seed.length }
+			if (allMappedToSeed) return@generateSequence null
 
-			expandedSeed to step + 1
+			// Optimization 1: we take all the ranges once and then reuse them, not lookup for each index
+			// Optimization 2: we need to find in O(1) which range the correct given final index
+			val downMapped = passwordCharIndexes.map {
+				if(it <= seed.length) return@map it
+				val containing = rangeToMappedRange.first { (range, _) -> it in range.last..range.first }
+				containing.downMapCharAt(it)
+			}
+			downMapped
 		}
 			.last()
+			.map { index -> seed[index.toInt() - 1] }
+			.joinToString(separator = "")
 
-		val password = downMapped.map {
-			expanded[it.toInt() - 1]
-		}
-			.joinToString("")
+		return password
+	}
 
-		require(password == "qrchgnvjnqjhgnqr") {
-			logger.error("$password vs qrchgnvjnqjhgnqr")
-		}
+	override fun solvePart1(input: String) {
+		val (seed, startAt, passwordLength) = parseInput(input = input)
+		val password = getPassword(seed, startAt, passwordLength)
+
+		require(password == "qrchgnvjnqjhgnqr")
 		logger.info("Pass: $password")
 	}
 
 	override fun solvePart2(input: String) {
-		val lines = input.lines()
-		val seed = lines[0].replace("Seed: ", "").trim()
-		val startAt = lines[1].replace("Password start: ", "").trim().toLong() + 100_000_000_000_000
-		val passwordSize = lines[2].replace("Password length: ", "").trim().toLong()
-
-//		val startAtIndex = startAt - 1
-//		val password = expanded.substring(
-//			startIndex = startAtIndex.toInt(),
-//			endIndex = startAtIndex.toInt() + passwordSize.toInt()
-//		)
-
-		// 1, 2, 3, 4, 5
-		// r_end = 5 + SUM n(i)
-
-		val rangeSeq = generateSequence(seed = 0L..0L to 0L .. 0L) { (_, previousN) ->
-			val n = previousN.first + 1
-			val sum = (n * (n+1)) / 2
-
-			val endAt = seed.length + sum
-			val startAt = endAt - previousN.first
-			val range = endAt .. startAt
-
-			range to n .. n + previousN.first
-		}
-			.drop(1) // drop first
-
-		val rangeToMappedRange = rangeSeq
-			.takeWhile { (r, _) -> startAt > r.last }
-			.toList()
-
-		val downMapped = (startAt until startAt + passwordSize).map {
-			val containing = rangeToMappedRange.first { (range, _) -> it in range.last .. range.first }
-			containing.downMapCharAt(it)
-		}
-
-		val (expanded, _) = generateSequence(seed = seed to 1) { (input, step) ->
-			if (input.length >= downMapped.first()) return@generateSequence null
-			val startAtIndex = step - 1
-			val endAtIndex = startAtIndex + step
-			val toAdd = input.substring(startIndex = startAtIndex, endIndex = endAtIndex)
-			val expandedSeed = "$input${toAdd.reversed()}"
-
-			expandedSeed to step + 1
-		}
-			.last()
-
-		val password = downMapped.map {
-			expanded[it.toInt() - 1]
-		}
-			.joinToString("")
+		val (seed, oldStartAt, passwordLength) = parseInput(input = input)
+		val startAt = oldStartAt + 100_000_000_000_000
+		val password = getPassword(seed, startAt, passwordLength)
 
 		require(password == "hgqnvjrchhjqrchg")
 		logger.info(password)
 	}
 
-	private fun Pair<LongRange, LongRange>.downMapCharAt(i: Long) : Long {
+	private fun Pair<LongProgression, LongRange>.downMapCharAt(i: Long): Long {
 		val (range, mappedTo) = this
 
-		// range -> (1300 .. 1250) in here
-		require((range.last .. range.first).contains(i))
-
 		val offset = range.first - i
-
 		return mappedTo.first + offset
 	}
 
