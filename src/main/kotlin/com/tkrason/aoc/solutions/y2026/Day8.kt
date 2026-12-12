@@ -3,6 +3,7 @@ package com.tkrason.aoc.solutions.y2026
 import com.tkrason.aoc.AocDays
 import com.tkrason.aoc.Solution
 import com.tkrason.aoc.util.getLogger
+import jdk.internal.org.jline.utils.Colors.s
 import org.slf4j.Logger
 import kotlin.math.ceil
 import kotlin.math.sqrt
@@ -32,26 +33,6 @@ class Day8 : Solution {
 		// where: r_end = 5 + SUM n(i)
 		// and where also n is the n-th item thus creating mapping
 		// r_end -> n-th char
-		val rangeToMappedRangeSeq = generateSequence(seed = 0L downTo 0L to 0L..0L) { (_, previousN) ->
-			// in our example this is for example range (2..3) when computing range for n=3
-			val previousFrom = previousN.first
-
-			val n = previousFrom + 1
-			val sum = (n * (n + 1)) / 2
-
-			val rangeEndAt = seed.length + sum
-			val rangeStartAt = rangeEndAt - previousFrom
-
-			val rangeV2 = rangeEndAt downTo rangeStartAt
-			val mappingToRange = n..n + previousFrom
-
-			rangeV2 to mappingToRange
-		}
-			.drop(1) // drop first
-
-		val rangeToMappedRange = rangeToMappedRangeSeq
-			.takeWhile { (r, _) -> startAt > r.last }
-			.toList()
 
 		val passwordCharsAt = startAt until startAt + passwordLength
 		val password = generateSequence(seed = passwordCharsAt.toList()) { passwordCharIndexes ->
@@ -68,13 +49,19 @@ class Day8 : Solution {
 				// 2*r_end - 2*seed.len = nˆ2 + n // to quadratic form with discriminant gives us
 				// n = 1/2 * (sqrt(8*r_end - 8*seed.len + 1) - 1)
 				val n = (sqrt(8 * it.toDouble() - 8 * seed.length + 1) - 1) / 2
-				val indexAt = ceil(n) - 1
+				val indexAt = ceil(n).toLong()
+
+				val mappedAt = indexAt..<indexAt * 2
+
+				val sum = (indexAt * (indexAt + 1)) / 2
+				val rangeEnd = seed.length + sum
+				val range = rangeEnd downTo rangeEnd - indexAt + 1
 
 				if(it <= seed.length) return@map it
 
 				// Optimization 3: by computing with offset range vs mappedRange
 				// we could get rid of the whole rangeToMappedRange list which is the main memory bottleneck now
-				val containing = rangeToMappedRange[indexAt.toInt()]
+				val containing = range to mappedAt
 				containing.downMapCharAt(it)
 			}
 			downMapped
